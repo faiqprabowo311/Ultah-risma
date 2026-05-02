@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:white;
+    overflow:hidden;
+}
+
+.container {
+    padding:20px;
+}
+
+h1 {
+    font-size:38px;
+    margin-top:20px;
+}
+
+img {
+    width:85%;
+    max-width:380px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.message {
+    background:white;
+    color:#ff6f91;
+    padding:20px;
+    border-radius:20px;
+    margin:20px;
+    animation:fadeIn 2s ease;
+}
+
+button {
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff6f91;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+/* Confetti */
+.confetti {
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform:translateY(100vh); }
+}
+
+/* Fireworks */
+.firework {
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:yellow;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform:scale(1); opacity:1;}
+    to { transform:scale(20); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Musik -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-happybirthday.mp3">
+</audio>
+
+<div class="container">
+    <h1>🎉 Selamat Ulang Tahun 🎉</h1>
+
+    <!-- https://drive.google.com/file/d/1nbhMnQNvYUDTCp1_byju1Prib_kxY_i5/view?usp=drivesdk -->
+    <img src="https://drive.google.com/file/d/1nbhMnQNvYUDTCp1_byju1Prib_kxY_i5/view?usp=drivesdk" alt="Foto Ulang Tahun">
+
+    <div class="message">
+        <h2>Untuk Kamu 💖</h2>
+        <p>
+        Hari ini bukan hanya tentang bertambahnya usia, tapi tentang bertambahnya cerita indah dalam hidupmu.  
+        Terima kasih sudah hadir di dunia ini dan membawa kebahagiaan untuk orang-orang di sekitarmu.  
+        Semoga setiap langkahmu dipenuhi cinta, setiap harapanmu menemukan jalan, dan setiap doa terjawab dengan cara terbaik.  
+        Tetaplah menjadi dirimu yang hangat, kuat, dan luar biasa.  
+        Selamat ulang tahun 🎂✨
+        </p>
+    </div>
+
+    <button onclick="showSurprise()">Buka Kejutan 🎁</button>
+</div>
+
+<script>
+// Confetti
+for(let i=0;i<120;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+}
+
+// Fireworks
+setInterval(()=>{
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*100+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+},500);
+
+// Surprise
+function showSurprise(){
+    alert("Di hari istimewamu ini, aku cuma mau bilang terima kasih karena sudah bertahan sejauh ini, sudah menjadi orang paling sabar, dan selalu mendukungku. Aku mencintaimu lebih dari kemarin Aku bersyukur punya kamu 💖");
+}
+</script>
+
+</body>
+</html>
